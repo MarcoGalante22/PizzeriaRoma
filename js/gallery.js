@@ -28,19 +28,60 @@ function createPhotoRow(photos) {
 function movePhotoRowsOnScroll(gallery) {
   const MINIMUM_TRAVEL_PIXELS = 60;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const supportsViewTimeline =
+    window.CSS?.supports?.('animation-timeline', 'view()') &&
+    CSS.supports('view-timeline', '--gallery block');
+  const tracks = [...gallery.children];
+  let stableWidth = innerWidth;
+  let stableHeight = innerHeight;
+  let travels = [];
+  let frameId = 0;
+
+  const measure = () => {
+    const galleryWidth = gallery.clientWidth;
+    travels = tracks.map(track =>
+      Math.max(MINIMUM_TRAVEL_PIXELS, (track.scrollWidth - galleryWidth) / 2)
+    );
+    if (supportsViewTimeline) {
+      tracks.forEach((track, rowIndex) => {
+        track.style.setProperty('--travel', `${travels[rowIndex]}px`);
+      });
+    }
+  };
+
   const updateRowPositions = () => {
+    frameId = 0;
     const bounds = gallery.getBoundingClientRect();
-    const distanceFromCenter = (innerHeight / 2 - (bounds.top + bounds.height / 2)) / innerHeight;
+    const distanceFromCenter =
+      (stableHeight / 2 - (bounds.top + bounds.height / 2)) / stableHeight;
     const scrollProgress = Math.max(-1, Math.min(1, distanceFromCenter * 1.5));
-    [...gallery.children].forEach((track, rowIndex) => {
-      const travel = Math.max(MINIMUM_TRAVEL_PIXELS, (track.scrollWidth - gallery.clientWidth) / 2);
+
+    tracks.forEach((track, rowIndex) => {
       const direction = rowIndex % 2 ? 1 : -1;
-      track.style.transform = `translateX(${direction * scrollProgress * travel}px)`;
+      const offset = direction * scrollProgress * travels[rowIndex];
+      track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
     });
   };
-  addEventListener('scroll', updateRowPositions, { passive: true });
-  addEventListener('resize', updateRowPositions);
-  updateRowPositions();
+
+  const scheduleUpdate = () => {
+    if (!frameId) frameId = requestAnimationFrame(updateRowPositions);
+  };
+
+  const handleResize = () => {
+    if (innerWidth === stableWidth) return;
+    stableWidth = innerWidth;
+    stableHeight = innerHeight;
+    measure();
+    if (!supportsViewTimeline) scheduleUpdate();
+  };
+
+  measure();
+  if (!supportsViewTimeline) {
+    updateRowPositions();
+    addEventListener('scroll', scheduleUpdate, { passive: true });
+  }
+  addEventListener('resize', handleResize, { passive: true });
 }
 
 // Stops at the first missing number. Shows the gallery only if there are photos.
