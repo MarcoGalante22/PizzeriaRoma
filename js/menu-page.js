@@ -31,7 +31,8 @@ function createQuantityControl(product) {
 function createProductItem(product) {
   const item = createElement('article', 'product');
   const details = createElement('div');
-  details.append(createElement('h3', '', product.name), createElement('p', '', product.description));
+  details.append(createElement('h3', '', product.name));
+  if (product.description) details.append(createElement('p', '', product.description));
   if (product.price !== null) details.append(createElement('strong', '', formatPrice(product.price)));
   item.append(details);
   if (isOrderPage) item.append(createQuantityControl(product));
@@ -46,7 +47,10 @@ function renderMenu(products) {
   categories.forEach((category, index) => {
     const section = createElement('section', 'category');
     section.id = `category-${index}`;
-    section.append(createElement('h2', '', category), ...products.filter(product => product.category === category).map(createProductItem));
+    section.append(
+      createElement('h2', '', category),
+      ...products.filter(product => product.category === category).map(createProductItem)
+    );
     menuList.append(section);
     const link = createElement('a', '', category);
     link.href = `#${section.id}`;
@@ -61,11 +65,13 @@ function updateOrderSummary() {
   const hasUnpricedProducts = entries.some(([product]) => product.price === null);
   document.getElementById('order-total').textContent = `Total: ${formatPrice(total)}${hasUnpricedProducts ? ' + a confirmar' : ''}`;
   document.getElementById('order-summary').replaceChildren(
-    ...entries.map(([product, quantity]) => createElement('li', '', `${quantity} x ${product.name} (${product.category})`)));
+    ...entries.map(([product, quantity]) => createElement('li', '', `${quantity} x ${product.name} (${product.category})`))
+  );
 }
 
 // Open Tuesday to Saturday, always evaluated in Argentina time.
 function isWithinDeliveryHours(date = new Date()) {
+  if (typeof isStoreOpenNow === 'function') return isStoreOpenNow(date);
   const argentinaDate = new Date(date.toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' }));
   const minutes = argentinaDate.getHours() * 60 + argentinaDate.getMinutes();
   const isOpenDay = argentinaDate.getDay() >= 2;
@@ -83,22 +89,29 @@ function showClosedWarning() {
 function buildOrderMessage(formData) {
   const productLines = [...orderedQuantities].map(([product, quantity]) => `${quantity} x ${product.name}`);
   const notes = formData.get('orderNotes').trim();
-  return ['Hola, quiero hacer un pedido:', ...productLines, '',
+  return [
+    'Hola, quiero hacer un pedido:',
+    ...productLines,
+    '',
     `Nombre: ${formData.get('customerName').trim()}`,
     `Dirección: ${formData.get('deliveryAddress').trim()}`,
-    ...(notes ? [`Aclaraciones: ${notes}`] : [])].join('\n');
+    ...(notes ? [`Aclaraciones: ${notes}`] : [])
+  ].join('\n');
 }
 
 // Also empties the current order once WhatsApp has been opened.
 function sendOrder(event) {
   event.preventDefault();
   const status = document.getElementById('order-status');
-  if (!orderedQuantities.size) { status.textContent = 'Agregá al menos un producto.'; return; }
+  if (!orderedQuantities.size) {
+    status.textContent = 'Agregá al menos un producto.';
+    return;
+  }
   const message = buildOrderMessage(new FormData(event.target));
   window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
   orderedQuantities.clear();
   event.target.reset();
-  document.querySelectorAll('[data-quantity]').forEach(label => label.textContent = 0);
+  document.querySelectorAll('[data-quantity]').forEach(label => (label.textContent = 0));
   updateOrderSummary();
   status.textContent = 'Abrimos WhatsApp: tocá "Enviar" para confirmar tu pedido.';
 }

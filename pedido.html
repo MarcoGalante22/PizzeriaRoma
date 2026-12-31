@@ -1,26 +1,77 @@
 <!doctype html>
 <html lang="es-AR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hacer un pedido | Pizzería Ro-ma, Caseros</title>
-<meta name="description" content="Pizzas, empanadas, sánguches, tartas, milanesas y pastas en Caseros. Delivery por WhatsApp o teléfono.">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hacer un pedido | Pizzería Ro-ma, Caseros</title>
+  <meta name="description" content="Pizzas, empanadas, sánguches, tartas, milanesas y pastas en Caseros. Delivery por WhatsApp o teléfono.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="order">
-<header id="site-header"></header>
-<main>
-<h1>Hacé tu pedido</h1><p id="closed-warning" class="warning" role="alert" hidden></p><nav id="category-nav" class="category-nav" aria-label="Categorías"></nav><div id="menu-list" class="menu-list" aria-live="polite">Cargando menú…</div><p id="price-notice" class="notice" hidden>Los precios pueden estar desactualizados.</p>
-<form id="order-form" class="order-form"><h2>Tus datos</h2>
-<ul id="order-summary"></ul>
-<label>Nombre<input name="customerName" required pattern=".*\S.*" autocomplete="name"></label>
-<label>Dirección<input name="deliveryAddress" required pattern=".*\S.*" autocomplete="street-address"></label>
-<label>Aclaraciones (opcional)<textarea name="orderNotes" rows="3"></textarea></label>
-<p id="order-status" role="status"></p>
-<div class="total-bar"><strong id="order-total">Total: $0</strong><button class="button">Enviar por WhatsApp</button></div></form>
-</main>
-<footer id="site-footer"></footer>
-<script src="js/layout.js"></script>
-<script src="js/menu-data.js"></script><script src="js/menu-page.js"></script>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow eyebrow-gold">Pedido online</span>
+        <h1>Hacé tu pedido</h1>
+        <p>Sumá los productos que quieras y envianos el detalle directo por WhatsApp.</p>
+      </div>
+    </section>
+
+    <nav id="category-nav" class="category-nav" aria-label="Categorías"></nav>
+
+    <div class="container page-content">
+      <p id="closed-warning" class="warning" role="alert" hidden></p>
+      <div id="menu-list" class="menu-list" aria-live="polite">Cargando menú…</div>
+      <p id="price-notice" class="notice" hidden>Los precios pueden estar desactualizados.</p>
+
+      <form id="order-form" class="order-form">
+        <div class="order-form-header">
+          <span class="eyebrow">Finalizar pedido</span>
+          <h2>Tus datos de entrega</h2>
+        </div>
+
+        <ul id="order-summary" class="order-summary"></ul>
+
+        <div class="form-grid">
+          <label>
+            <span>Nombre</span>
+            <input name="customerName" required pattern=".*\S.*" autocomplete="name" placeholder="Tu nombre y apellido">
+          </label>
+          <label>
+            <span>Dirección</span>
+            <input name="deliveryAddress" required pattern=".*\S.*" autocomplete="street-address" placeholder="Calle, altura, piso/depto">
+          </label>
+        </div>
+
+        <label>
+          <span>Aclaraciones (opcional)</span>
+          <textarea name="orderNotes" rows="3" placeholder="Ej: timbre que no funciona, sin aceitunas, abono con..."></textarea>
+        </label>
+
+        <p id="order-status" class="order-status" role="status"></p>
+
+        <div class="total-bar">
+          <div class="total-bar-amount">
+            <span class="total-label">Resumen estimado</span>
+            <strong id="order-total">Total: $0</strong>
+          </div>
+          <button class="button button-primary" type="submit">
+            <span>Enviar por WhatsApp</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/menu-page.js"></script>
 </body>
 </html>

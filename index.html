@@ -1,32 +1,291 @@
 <!doctype html>
 <html lang="es-AR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inicio | Pizzería Ro-ma, Caseros</title>
-<meta name="description" content="Pizzas, empanadas, sánguches, tartas, milanesas y pastas en Caseros. Delivery por WhatsApp o teléfono.">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pizzería Ro-ma | Cocina casera en Caseros</title>
+  <meta name="description" content="Pizzas, empanadas, sánguches, tartas, milanesas y pastas artesanales en Caseros. Delivery por WhatsApp o teléfono.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body data-page="home">
-<header id="site-header"></header>
-<main>
-<section class="hero">
-<h1>Comida casera, al precio que te merecés</h1>
-<p>Hacé tu pedido en esta página con un par de clicks</p>
-<a class="scroll-hint" href="#options" aria-label="Ver opciones">↓</a>
-</section>
-<section id="options" class="options">
-<div class="option reveal"><span class="option-symbol" aria-hidden="true">🛵</span><div><h2>Te lo llevamos</h2><p>Armá tu pedido y mandalo por WhatsApp.</p><a class="button" href="pedido.html">Hacer un pedido</a></div></div>
-<div class="option from-right reveal"><span class="option-symbol" aria-hidden="true">🍕</span><div><h2>Elegí tranquilo</h2><p>Todas las opciones con sus precios.</p><a class="button green" href="menu.html">Ver el menú</a></div></div>
-<div class="option reveal"><span class="option-symbol" aria-hidden="true">📞</span><div><h2>¿Preferís hablar?</h2><p>Tomamos tu pedido por teléfono.</p><a class="button outline" href="tel:+541147345327">Llamar al 4734-5327</a></div></div>
-</section>
-<section class="food-band reveal"><h2>Mucho más que pizza</h2><p>Pizzas · Empanadas · Sánguches · Tartas · Milanesas · Pastas</p></section>
-<section id="gallery" class="gallery" hidden aria-label="Fotos de nuestra comida"></section>
-<section class="location"><h2>Dónde estamos</h2><p>Justo José de Urquiza 5025, B1678AEF Caseros, Provincia de Buenos Aires</p>
-<iframe title="Mapa de Pizzería Ro-ma" loading="lazy" src="https://www.google.com/maps?q=Justo+Jos%C3%A9+de+Urquiza+5025,+Caseros&output=embed"></iframe></section>
-</main>
-<footer id="site-footer"></footer>
-<script src="js/layout.js"></script>
-<script src="js/gallery.js"></script>
+  <header id="site-header"></header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-media" data-local-bg="portada" style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1800&q=85');"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow eyebrow-light hero-stagger">Caseros · Cocina casera</span>
+          <h1 class="hero-stagger">Comida casera, al precio que te merecés</h1>
+          <p class="hero-lead hero-stagger">Pizzas al horno, empanadas artesanales, milanesas, pastas y mucho más. Hacé tu pedido en un par de clicks y recibilo recién hecho.</p>
+          <div class="hero-actions hero-stagger">
+            <a class="button button-primary" href="pedido.html">
+              <span>Hacer un pedido</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="button button-glass" href="menu.html">Explorar el menú</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero-meta hero-stagger">
+        <div class="hero-meta-item">
+          <span class="meta-label">Horarios</span>
+          <strong>Mar a Sáb · 11:30–14:30 y 19:30–23:00</strong>
+        </div>
+        <div class="hero-meta-divider" aria-hidden="true"></div>
+        <div class="hero-meta-item">
+          <span class="meta-label">Dirección</span>
+          <strong>J. J. de Urquiza 5025, Caseros</strong>
+        </div>
+        <div class="hero-meta-divider" aria-hidden="true"></div>
+        <div class="hero-meta-item">
+          <span class="meta-label">Teléfono</span>
+          <strong><a href="tel:+541147345327">4734-5327</a></strong>
+        </div>
+      </div>
+
+      <a class="scroll-indicator" href="#options" aria-label="Descubrir opciones">
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- OPCIONES PRINCIPALES -->
+    <section id="options" class="section options-section">
+      <div class="container">
+        <header class="section-header" data-reveal="up">
+          <span class="eyebrow">Cómo pedir</span>
+          <h2>Elegí la forma más cómoda para vos</h2>
+          <p class="section-subtitle">Armá tu pedido online, consultá todos los precios o llamanos directamente al local.</p>
+        </header>
+
+        <div class="options-stack">
+          <!-- Opción 1: Pedidos -->
+          <article class="option-card" data-reveal="up">
+            <div class="option-media">
+              <img
+                src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85"
+                data-local-asset="opcion-pedido"
+                alt="Pizza recién horneada lista para enviar por delivery"
+                loading="lazy">
+              <span class="option-badge">01 · Delivery</span>
+            </div>
+            <div class="option-body">
+              <span class="option-kicker">Envío rápido por WhatsApp</span>
+              <h3>Te lo llevamos</h3>
+              <p>Seleccioná tus platos favoritos desde la web, revisá el total al instante y mandanos el pedido listo por WhatsApp sin esperas.</p>
+              <ul class="option-perks">
+                <li>Armado simple en pocos pasos</li>
+                <li>Confirmación directa por WhatsApp</li>
+              </ul>
+              <a class="button button-primary" href="pedido.html">
+                <span>Hacer un pedido</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Opción 2: Menú -->
+          <article class="option-card option-card--reverse" data-reveal="up">
+            <div class="option-media">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=85"
+                data-local-asset="opcion-menu"
+                alt="Mesa servida con variedad de comidas caseras de nuestra carta"
+                loading="lazy">
+              <span class="option-badge">02 · Nuestra Carta</span>
+            </div>
+            <div class="option-body">
+              <span class="option-kicker">Variedad y precios claros</span>
+              <h3>Elegí tranquilo</h3>
+              <p>Recorré nuestra carta completa organizada por categorías, con descripciones y precios actualizados para que elijas a tu ritmo.</p>
+              <ul class="option-perks">
+                <li>Pizzas, empanadas, milanesas y pastas</li>
+                <li>Precios visibles y siempre actualizados</li>
+              </ul>
+              <a class="button button-secondary" href="menu.html">
+                <span>Ver el menú completo</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Opción 3: Llamar -->
+          <article class="option-card" data-reveal="up">
+            <div class="option-media">
+              <img
+                src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85"
+                data-local-asset="opcion-llamar"
+                alt="Atención cálida en el mostrador de Pizzería Ro-ma"
+                loading="lazy">
+              <span class="option-badge">03 · Teléfono</span>
+            </div>
+            <div class="option-body">
+              <span class="option-kicker">Atención personalizada</span>
+              <h3>¿Preferís hablar?</h3>
+              <p>Si tenés alguna consulta sobre el menú del día o preferís encargar como siempre, te atendemos directamente por teléfono.</p>
+              <ul class="option-perks">
+                <li>Atención directa en el local</li>
+                <li>Línea fija: 4734-5327</li>
+              </ul>
+              <a class="button button-outline" href="tel:+541147345327">
+                <span>Llamar al 4734-5327</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPECIALIDADES -->
+    <section class="specialties-band">
+      <div class="container">
+        <div class="specialties-header" data-reveal="up">
+          <span class="eyebrow eyebrow-gold">Nuestra cocina</span>
+          <h2>Mucho más que pizza</h2>
+        </div>
+        <div class="specialties-grid" data-reveal-stagger>
+          <a class="specialty-tile" href="menu.html">
+            <span class="specialty-num">01</span>
+            <strong>Pizzas</strong>
+            <span>Al molde y a la piedra</span>
+          </a>
+          <a class="specialty-tile" href="menu.html">
+            <span class="specialty-num">02</span>
+            <strong>Empanadas</strong>
+            <span>Rellenos bien caseros</span>
+          </a>
+          <a class="specialty-tile" href="menu.html">
+            <span class="specialty-num">03</span>
+            <strong>Sánguches</strong>
+            <span>Abundantes y frescos</span>
+          </a>
+          <a class="specialty-tile" href="menu.html">
+            <span class="specialty-num">04</span>
+            <strong>Tartas</strong>
+            <span>Masa casera del día</span>
+          </a>
+          <a class="specialty-tile" href="menu.html">
+            <span class="specialty-num">05</span>
+            <strong>Milanesas</strong>
+            <span>Clásicas y napolitanas</span>
+          </a>
+          <a class="specialty-tile" href="menu.html">
+            <span class="specialty-num">06</span>
+            <strong>Pastas</strong>
+            <span>Con salsas de la casa</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="section gallery-section" aria-label="Fotos de nuestra comida">
+      <div class="container">
+        <header class="section-header section-header--split" data-reveal="up">
+          <div>
+            <span class="eyebrow">Galería</span>
+            <h2>De nuestra cocina a tu mesa</h2>
+          </div>
+          <p class="section-subtitle">Elaboración diaria con ingredientes frescos, porciones generosas y el sabor casero de siempre.</p>
+        </header>
+        <div id="gallery" class="gallery-grid" hidden></div>
+      </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="location-section" aria-labelledby="location-title">
+      <div class="container">
+        <div class="location-shell" data-reveal="up">
+          <div class="location-info">
+            <div class="location-top">
+              <span class="eyebrow eyebrow-gold">Visitanos en Caseros</span>
+              <h2 id="location-title">Dónde estamos</h2>
+              <p class="location-intro">Pasá a retirar tu pedido o encontranos en pleno corazón de Caseros.</p>
+              <div id="open-status-pill" class="status-pill" aria-live="polite"></div>
+            </div>
+
+            <div class="location-details">
+              <div class="location-item">
+                <span class="location-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                </span>
+                <div>
+                  <span class="detail-label">Dirección</span>
+                  <strong>Justo José de Urquiza 5025</strong>
+                  <span>B1678AEF Caseros, Provincia de Buenos Aires</span>
+                </div>
+              </div>
+
+              <div class="location-item">
+                <span class="location-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+                </span>
+                <div>
+                  <span class="detail-label">Horarios de atención</span>
+                  <strong>Martes a sábado</strong>
+                  <span>11:30 a 14:30 hs · 19:30 a 23:00 hs</span>
+                </div>
+              </div>
+
+              <div class="location-item">
+                <span class="location-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                </span>
+                <div>
+                  <span class="detail-label">Contacto directo</span>
+                  <strong><a href="tel:+541147345327">Tel: 4734-5327</a></strong>
+                  <span><a href="https://wa.me/5491139210178" target="_blank" rel="noopener">WhatsApp: 11 3921-0178</a></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a class="button button-primary" href="https://www.google.com/maps/search/?api=1&query=Justo+Jos%C3%A9+de+Urquiza+5025,+Caseros,+Buenos+Aires" target="_blank" rel="noopener">
+                <span>Cómo llegar</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="button button-glass" href="https://wa.me/5491139210178" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="location-map">
+            <iframe
+              title="Mapa de ubicación de Pizzería Ro-ma en Caseros"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=Justo+Jos%C3%A9+de+Urquiza+5025,+Caseros&output=embed"></iframe>
+            <div class="map-floating-card" aria-hidden="true">
+              <span class="map-dot"></span>
+              <div>
+                <strong>Pizzería Ro-ma</strong>
+                <span>Urquiza 5025 · Caseros</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox para galería -->
+  <dialog id="gallery-lightbox" class="lightbox" aria-label="Vista ampliada">
+    <button type="button" class="lightbox-close" aria-label="Cerrar imagen">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/gallery.js"></script>
 </body>
 </html>

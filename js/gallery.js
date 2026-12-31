@@ -1,104 +1,146 @@
 const PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
 
-function loadImage(source) {
+// Textos breves por foto para acompañar las imágenes de la galería.
+// Si agregás assets/comida-1.jpg ... comida-8.jpg, se usarán automáticamente con estos títulos.
+const GALLERY_CAPTIONS = [
+  { tag: 'Pizzas', title: 'Masa casera, recién salida del horno' },
+  { tag: 'Especialidades', title: 'Ingredientes frescos en cada porción' },
+  { tag: 'Pastas', title: 'Salsas artesanales de la casa' },
+  { tag: 'Sánguches', title: 'Pan del día y rellenos generosos' },
+  { tag: 'Horno', title: 'El punto justo, bien dorada' },
+  { tag: 'Clásicos', title: 'Recetas caseras para compartir' },
+  { tag: 'Empanadas', title: 'Repulgue artesanal y mucho sabor' },
+  { tag: 'Cocina', title: 'Hecho en el momento para tu mesa' }
+];
+
+// Fotos de respaldo online por si todavía no se cargaron imágenes en assets/comida-*.
+const FALLBACK_GALLERY_PHOTOS = [
+  {
+    src: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1200&q=85',
+    ...GALLERY_CAPTIONS[0]
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=85',
+    ...GALLERY_CAPTIONS[1]
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=85',
+    ...GALLERY_CAPTIONS[2]
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=1200&q=85',
+    ...GALLERY_CAPTIONS[3]
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=1200&q=85',
+    ...GALLERY_CAPTIONS[4]
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=1200&q=85',
+    ...GALLERY_CAPTIONS[5]
+  }
+];
+
+function loadImageSrc(source) {
   return new Promise(resolve => {
     const image = new Image();
-    image.onload = () => resolve(image);
+    image.onload = () => resolve(source);
     image.onerror = () => resolve(null);
     image.src = source;
   });
 }
 
-async function findPhoto(photoNumber) {
+async function findLocalFoodPhoto(photoNumber) {
   for (const extension of PHOTO_EXTENSIONS) {
-    const image = await loadImage(`assets/comida-${photoNumber}.${extension}`);
-    if (image) return image;
+    const src = await loadImageSrc(`assets/comida-${photoNumber}.${extension}`);
+    if (src) return src;
   }
   return null;
 }
 
-function createPhotoRow(photos) {
-  const track = document.createElement('div');
-  track.className = 'gallery-track';
-  track.append(...photos);
-  return track;
+function setupLightbox() {
+  const dialog = document.getElementById('gallery-lightbox');
+  const img = document.getElementById('lightbox-img');
+  const caption = document.getElementById('lightbox-caption');
+  const closeBtn = dialog?.querySelector('.lightbox-close');
+  if (!dialog || !img || !caption) return () => {};
+
+  closeBtn?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  return item => {
+    img.src = item.src;
+    img.alt = item.title;
+    caption.textContent = `${item.tag} — ${item.title}`;
+    dialog.showModal();
+  };
 }
 
-// Each row slides in the opposite direction, only as far as the page is scrolled.
-function movePhotoRowsOnScroll(gallery) {
-  const MINIMUM_TRAVEL_PIXELS = 60;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+function createGalleryCard(item, index, openLightbox) {
+  const figure = document.createElement('figure');
+  figure.className = 'gallery-card';
+  figure.setAttribute('data-reveal', 'scale');
+  figure.tabIndex = 0;
+  figure.setAttribute('role', 'button');
+  figure.setAttribute('aria-label', `Ampliar imagen: ${item.title}`);
 
-  const supportsViewTimeline =
-    window.CSS?.supports?.('animation-timeline', 'view()') &&
-    CSS.supports('view-timeline', '--gallery block');
-  const tracks = [...gallery.children];
-  let stableWidth = innerWidth;
-  let stableHeight = innerHeight;
-  let travels = [];
-  let frameId = 0;
+  const img = document.createElement('img');
+  img.src = item.src;
+  img.alt = `${item.tag}: ${item.title}`;
+  img.loading = 'lazy';
 
-  const measure = () => {
-    const galleryWidth = gallery.clientWidth;
-    travels = tracks.map(track =>
-      Math.max(MINIMUM_TRAVEL_PIXELS, (track.scrollWidth - galleryWidth) / 2)
-    );
-    if (supportsViewTimeline) {
-      tracks.forEach((track, rowIndex) => {
-        track.style.setProperty('--travel', `${travels[rowIndex]}px`);
-      });
+  const figcaption = document.createElement('figcaption');
+  figcaption.className = 'gallery-card-caption';
+  figcaption.innerHTML = `
+    <span class="gallery-card-tag">${item.tag}</span>
+    <p class="gallery-card-title">${item.title}</p>
+    <span class="gallery-card-line" aria-hidden="true"></span>
+  `;
+
+  figure.append(img, figcaption);
+
+  const open = () => openLightbox(item);
+  figure.addEventListener('click', open);
+  figure.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      open();
     }
-  };
+  });
 
-  const updateRowPositions = () => {
-    frameId = 0;
-    const bounds = gallery.getBoundingClientRect();
-    const distanceFromCenter =
-      (stableHeight / 2 - (bounds.top + bounds.height / 2)) / stableHeight;
-    const scrollProgress = Math.max(-1, Math.min(1, distanceFromCenter * 1.5));
-
-    tracks.forEach((track, rowIndex) => {
-      const direction = rowIndex % 2 ? 1 : -1;
-      const offset = direction * scrollProgress * travels[rowIndex];
-      track.style.transform = `translate3d(${offset.toFixed(2)}px, 0, 0)`;
-    });
-  };
-
-  const scheduleUpdate = () => {
-    if (!frameId) frameId = requestAnimationFrame(updateRowPositions);
-  };
-
-  const handleResize = () => {
-    if (innerWidth === stableWidth) return;
-    stableWidth = innerWidth;
-    stableHeight = innerHeight;
-    measure();
-    if (!supportsViewTimeline) scheduleUpdate();
-  };
-
-  measure();
-  if (!supportsViewTimeline) {
-    updateRowPositions();
-    addEventListener('scroll', scheduleUpdate, { passive: true });
-  }
-  addEventListener('resize', handleResize, { passive: true });
+  figure.style.transitionDelay = `${(index % 3) * 85}ms`;
+  return figure;
 }
 
-// Stops at the first missing number. Shows the gallery only if there are photos.
-// At most four photos per row are displayed.
 async function startGallery() {
   const MAXIMUM_PHOTOS = 8;
   const gallery = document.getElementById('gallery');
-  const photos = [];
-  for (let photo; photos.length < MAXIMUM_PHOTOS && (photo = await findPhoto(photos.length + 1)); ) {
-    photo.alt = `Comida de Pizzería Ro-ma, foto ${photos.length + 1}`;
-    photos.push(photo);
+  if (!gallery) return;
+
+  const openLightbox = setupLightbox();
+  const localPhotos = [];
+
+  for (let i = 1; i <= MAXIMUM_PHOTOS; i++) {
+    const src = await findLocalFoodPhoto(i);
+    if (!src) break;
+    const meta = GALLERY_CAPTIONS[i - 1] || { tag: 'Pizzería Ro-ma', title: 'Elaboración casera' };
+    localPhotos.push({ src, ...meta });
   }
-  if (!photos.length) return;
-  const firstRowLength = Math.ceil(photos.length / 2);
-  gallery.append(createPhotoRow(photos.slice(0, firstRowLength)), createPhotoRow(photos.slice(firstRowLength)));
+
+  const itemsToRender = localPhotos.length ? localPhotos : FALLBACK_GALLERY_PHOTOS;
+
+  itemsToRender.forEach((item, index) => {
+    const card = createGalleryCard(item, index, openLightbox);
+    gallery.append(card);
+    if (window.__revealObserver) {
+      card.classList.add('waiting-reveal');
+      window.__revealObserver.observe(card);
+    }
+  });
+
   gallery.hidden = false;
-  movePhotoRowsOnScroll(gallery);
 }
 
 startGallery();
